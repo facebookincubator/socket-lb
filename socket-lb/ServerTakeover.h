@@ -340,7 +340,7 @@ class ServerTakeover {
    * taken over by the client process, or no sockets registered.
    * Return false otherwise.
    */
-  bool isEverythingTakenOver(uint32_t version) const noexcept;
+  bool isEverythingTakenOver() const noexcept;
 
  private:
   ServerTakeover(const ServerTakeover&) = delete;

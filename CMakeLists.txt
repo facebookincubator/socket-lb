@@ -3,6 +3,14 @@ project(socket-lb VERSION 1.0.0 LANGUAGES C CXX)
 
 cmake_policy(SET CMP0118 NEW)
 
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/socket-lb/CMakeLists.txt")
+  set(SOCKET_LB_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/socket-lb")
+elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../CMakeLists.txt")
+  set(SOCKET_LB_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/..")
+else()
+  message(FATAL_ERROR "Could not locate the socket-lb source directory")
+endif()
+
 include(CTest)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -33,7 +41,7 @@ set(SOCKET_LB_INSTALL ON CACHE BOOL "Generate install targets" FORCE)
 find_package(BpfObject REQUIRED)
 
 add_subdirectory(
-    ${CMAKE_CURRENT_SOURCE_DIR}/..
+    ${SOCKET_LB_SOURCE_DIR}
     ${CMAKE_CURRENT_BINARY_DIR}/socket-lb
 )
 

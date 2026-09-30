@@ -161,39 +161,44 @@ if (result.hasError()) {
 
 ## Building
 
+Run these commands from the root of the exported repository.
+
 ### From Source (OSS)
 
 ```bash
-cd public_root
 ./build_socket_lb.sh
 ```
 
 ### Manual CMake Build
 
 ```bash
-mkdir build && cd build
-cmake ../public_root -DCMAKE_PREFIX_PATH=/path/to/deps -DBUILD_TESTING=ON
-make -j$(nproc)
-ctest
+cmake -S . -B _build/cmake \
+  -DCMAKE_PREFIX_PATH=/path/to/deps \
+  -DBUILD_TESTING=ON
+cmake --build _build/cmake -j$(nproc)
+ctest --test-dir _build/cmake --output-on-failure
 ```
 
 ## Examples
 
-Reference the `example/` directory:
+Reference the `socket-lb/example/` directory:
 
-- `example/TakeoverServer.cpp` -- Complete TCP takeover demo (old/new process modes)
-- `example/BpfTakeoverExample.cpp` -- BPF SO_REUSEPORT takeover demo
-- `example/BpfTakeoverSequentialTest.cpp` -- In-process BPF takeover smoke test
+- `socket-lb/example/TakeoverServer.cpp` -- Complete TCP takeover demo (old/new process modes)
+- `socket-lb/example/BpfTakeoverExample.cpp` -- BPF SO_REUSEPORT takeover demo
+- `socket-lb/example/BpfTakeoverSequentialTest.cpp` -- In-process BPF takeover smoke test
+
+The commands below use the manual CMake build directory. If you used
+`build_socket_lb.sh`, replace `_build/cmake` with `_build/build`.
 
 ```bash
 # Build examples
-cmake --build _build/build --target takeover_server
+cmake --build _build/cmake --target takeover_server
 
 # Run old process
-./_build/build/socket-lb/example/takeover_server --mode old --port 8080
+./_build/cmake/socket-lb/example/takeover_server --mode old --port 8080
 
 # In another terminal, run new process to take over
-./_build/build/socket-lb/example/takeover_server --mode new --port 8080
+./_build/cmake/socket-lb/example/takeover_server --mode new --port 8080
 ```
 
 ## Protocol Details

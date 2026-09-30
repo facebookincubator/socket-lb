@@ -395,7 +395,7 @@ void ServerTakeover::start(
     EventBase* eventBase,
     TakeoverCallback* callback,
     const char* path /* = kTakeoverPath */,
-    uint32_t version) {
+    uint32_t /* version */) {
   // We start both v1 and v2 servers to make it backwards compatible for
   // existing clients just run one server, and rely on default value of the
   // path
@@ -542,7 +542,7 @@ void ServerTakeover::confirmTakeover() {
   }
 }
 
-bool ServerTakeover::isEverythingTakenOver(uint32_t version) const noexcept {
+bool ServerTakeover::isEverythingTakenOver() const noexcept {
   return server_.takeoverServer_
       ? server_.takeoverServer_->isEverythingTakenOver()
       : true;

@@ -16,9 +16,11 @@ class TakeoverStats {
  public:
   virtual ~TakeoverStats() = default;
 
-  virtual void incrementCounter(const std::string& name, int64_t delta = 1) {}
+  virtual void incrementCounter(
+      const std::string& /* name */,
+      int64_t delta = 1) {}
 
-  virtual void addTimeseries(const std::string& name, int64_t value) {}
+  virtual void addTimeseries(const std::string& /* name */, int64_t value) {}
 };
 
 } // namespace sklb

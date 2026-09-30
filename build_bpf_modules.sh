@@ -46,7 +46,18 @@ if [ -z "${BUILD_DIR-}" ]; then
 fi
 
 if [ -z "${SRC_DIR-}" ]; then
-  SRC_DIR="$(pwd)"
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  if [ -d "$(pwd)/bpf" ]; then
+    SRC_DIR=$(realpath "$(pwd)")
+  elif [ -d "$SCRIPT_DIR/socket-lb/bpf" ]; then
+    SRC_DIR=$(realpath "$SCRIPT_DIR/socket-lb")
+  elif [ "$(basename "$SCRIPT_DIR")" = "public_root" ] &&
+    [ -d "$SCRIPT_DIR/../bpf" ]; then
+    SRC_DIR=$(realpath "$SCRIPT_DIR/..")
+  else
+    echo -e "${COLOR_RED}[ ERROR ] Could not locate the socket-lb source directory. Pass it with -s.${COLOR_OFF}"
+    exit 1
+  fi
 fi
 
 DEPS_DIR="${BUILD_DIR}/deps"

@@ -13,7 +13,9 @@ if (( NCPUS < 4 )); then
   NCPUS=4
 fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-if [ -d "$SCRIPT_DIR/../bpf" ]; then
+if [ -d "$SCRIPT_DIR/socket-lb/bpf" ]; then
+  ROOT_DIR=$(realpath "$SCRIPT_DIR/socket-lb")
+elif [ -d "$SCRIPT_DIR/../bpf" ]; then
   ROOT_DIR=$(realpath "$SCRIPT_DIR/..")
 else
   ROOT_DIR="$SCRIPT_DIR"
@@ -69,8 +71,15 @@ if [ -z "${INSTALL_DIR-}" ]; then
 fi
 
 if [ -n "${FORCE_INSTALL-}" ]; then
-  if [ "$(realpath "$BUILD_DIR")" = "$(realpath "$ROOT_DIR")" ]; then
-    echo -e "${COLOR_RED}[ ERROR ] BUILD_DIR and ROOT_DIR are the same directory; refusing to rm -rf.${COLOR_OFF}"
+  BUILD_DIR_REAL=$(realpath "$BUILD_DIR")
+  ROOT_DIR_REAL=$(realpath "$ROOT_DIR")
+  SCRIPT_DIR_REAL=$(realpath "$SCRIPT_DIR")
+  if [ "$BUILD_DIR_REAL" = "/" ] ||
+    [ "$BUILD_DIR_REAL" = "$ROOT_DIR_REAL" ] ||
+    [ "$BUILD_DIR_REAL" = "$SCRIPT_DIR_REAL" ] ||
+    [[ "$ROOT_DIR_REAL" == "$BUILD_DIR_REAL/"* ]] ||
+    [[ "$SCRIPT_DIR_REAL" == "$BUILD_DIR_REAL/"* ]]; then
+    echo -e "${COLOR_RED}[ ERROR ] BUILD_DIR contains the source tree; refusing to rm -rf.${COLOR_OFF}"
     exit 1
   fi
   cd "$ROOT_DIR"

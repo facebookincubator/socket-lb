@@ -58,19 +58,17 @@ Build and install these libraries (all available via `build_socket_lb.sh`):
 ### 4. CMake build
 
 ```bash
-mkdir build && cd build
-cmake ../public_root \
+cmake -S . -B _build/cmake \
   -DCMAKE_PREFIX_PATH=/path/to/deps \
   -DCMAKE_BUILD_TYPE=RelWithDebInfo \
   -DBUILD_TESTING=ON
-make -j$(nproc)
+cmake --build _build/cmake -j$(nproc)
 ```
 
 ### 5. Run tests
 
 ```bash
-cd build
-ctest -v --output-on-failure
+ctest --test-dir _build/cmake -v --output-on-failure
 ```
 
 ## BPF Programs
