@@ -27,7 +27,7 @@ ctest --test-dir /tmp/socket-lb-build/build --output-on-failure
 
 A release candidate should also be built in a clean Linux container or virtual
 machine. The environment needs a compiler with a BPF target, CMake, bpftool,
-libbpf development headers, libnuma, and the dependencies listed in
+libbpf development headers and the dependencies listed in
 `DEVELOPING.md`.
 
 ## Checklist
@@ -52,5 +52,6 @@ libbpf development headers, libnuma, and the dependencies listed in
 - BPF CO-RE builds require kernel BTF data, normally exposed at
   `/sys/kernel/btf/vmlinux`.
 - Skeleton generation requires libbpf and bpftool.
-- NUMA-aware routing requires libnuma at build time and an explicit
+- NUMA-aware routing requires a BPF build with NUMA routing enabled, a
+  caller-supplied CPU-to-NUMA mapping, and an explicit
   `TakeoverConfig::numaAware` setting at runtime.

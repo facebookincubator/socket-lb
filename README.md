@@ -156,7 +156,6 @@ if (result.hasError()) {
 | glog | latest | Logging |
 | gflags | latest | Command-line flags |
 | libbpf | >= 0.8 | BPF program loading |
-| libnuma | any | NUMA-aware socket routing |
 | Linux kernel | >= 5.6 | BPF SK_REUSEPORT, SK_LOOKUP support |
 
 ## Building

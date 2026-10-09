@@ -115,9 +115,6 @@ jobs:
     - name: Fetch libelf
       if: ${{ steps.paths.outputs.libelf_SOURCE }}
       run: python3 build/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests libelf
-    - name: Fetch numa
-      if: ${{ steps.paths.outputs.numa_SOURCE }}
-      run: python3 build/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests numa
     - name: Fetch bpftool
       if: ${{ steps.paths.outputs.bpftool_SOURCE }}
       run: python3 build/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests bpftool

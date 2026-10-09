@@ -11,7 +11,6 @@
 
 #include <folly/String.h>
 #include <glog/logging.h>
-#include <numa.h>
 #include <array>
 #include <limits>
 #include <string>

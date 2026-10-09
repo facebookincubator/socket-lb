@@ -45,7 +45,6 @@ target_link_libraries(socket_lb
         LibBpf::LibBpf
         elf
         z
-        numa
 )
 
 option(SOCKET_LB_INSTALL "Generate install targets" OFF)
