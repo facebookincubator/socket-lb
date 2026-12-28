@@ -41,6 +41,7 @@
 #include <gflags/gflags.h>
 #include <glog/logging.h>
 
+#include <fmt/format.h>
 #include <folly/SocketAddress.h>
 #include <folly/init/Init.h>
 
@@ -126,14 +127,9 @@ void serverLoop(
           }
           ++accepted;
           connectedFds.push_back(clientFd);
-          char response[128];
-          int len = snprintf(
-              response,
-              sizeof(response),
-              "CONNECTED to %s process (conn #%d)\n",
-              label,
-              accepted);
-          ::write(clientFd, response, len);
+          const auto response = fmt::format(
+              "CONNECTED to {} process (conn #{})\n", label, accepted);
+          ::write(clientFd, response.data(), response.size());
           LOG(INFO) << "[" << label << "] New connection #" << accepted
                     << " fd=" << clientFd;
         }
@@ -152,14 +148,9 @@ void serverLoop(
         }
         buf[n] = '\0';
         ++messagesHandled;
-        char response[256];
-        int len = snprintf(
-            response,
-            sizeof(response),
-            "REPLY from %s: msg #%d received\n",
-            label,
-            messagesHandled);
-        ::write(fd, response, len);
+        const auto response = fmt::format(
+            "REPLY from {}: msg #{} received\n", label, messagesHandled);
+        ::write(fd, response.data(), response.size());
         LOG(INFO) << "[" << label << "] fd=" << fd << " got: " << buf;
       }
       stillAlive.push_back(fd);
@@ -282,9 +273,8 @@ bool runClient() {
     LOG(INFO) << "--- Round " << i << " ---";
 
     // 1) Send on persistent connection — packets should stay with OLD
-    char msg[64];
-    snprintf(msg, sizeof(msg), "ping %d\n", i);
-    ssize_t written = ::send(persistFd, msg, strlen(msg), MSG_NOSIGNAL);
+    const auto msg = fmt::format("ping {}\n", i);
+    ssize_t written = ::send(persistFd, msg.data(), msg.size(), MSG_NOSIGNAL);
     if (written > 0) {
       n = ::read(persistFd, buf, sizeof(buf) - 1);
       if (n > 0) {

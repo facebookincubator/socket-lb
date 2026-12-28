@@ -41,6 +41,7 @@
 #include <gflags/gflags.h>
 #include <glog/logging.h>
 
+#include <fmt/format.h>
 #include <folly/SocketAddress.h>
 #include <folly/init/Init.h>
 
@@ -148,14 +149,9 @@ PhaseResults serverLoop(
               sfd, reinterpret_cast<struct sockaddr*>(&clientAddr), &addrLen);
           if (clientFd >= 0) {
             ++counter;
-            char msg[128];
-            int len = snprintf(
-                msg,
-                sizeof(msg),
-                "CONNECTED to %s (conn #%d)\n",
-                label,
-                counter);
-            ::write(clientFd, msg, len);
+            const auto msg =
+                fmt::format("CONNECTED to {} (conn #{})\n", label, counter);
+            ::write(clientFd, msg.data(), msg.size());
             ::close(clientFd);
             LOG(INFO) << "[" << label << "] Accepted #" << counter;
           }
